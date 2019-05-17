@@ -1,36 +1,65 @@
 1. [Configuração Inicial de servidor com Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/configuracao-inicial-de-servidor-com-ubuntu-16-04-pt)
 
 1. Instalando pacotes para ambiente de produção PHP
+```sh
+sudo apt update
+```
 
-`sudo apt update`
+```sh
+sudo apt upgrade -y
+```
 
-`sudo apt upgrade -y`
+```sh
+sudo apt install software-properties-common curl libmcrypt4 libpcre3 supervisor -y
+```
+```sh
+sudo apt install php7.2-cli php7.2 php7.2-pgsql php7.2-sqlite3 php7.2-gd php7.2-curl php-memcached php7.2-imap php7.2-mysql php7.2-mbstring php7.2-zip php7.2-bcmath php7.2-soap php7.2-intl php7.2-readline php7.2-xml -y
+```
 
-`sudo apt install software-properties-common curl libmcrypt4 libpcre3 supervisor -y`
+```sh
+curl -sS https://getcomposer.org/installer | php
+```
 
-`sudo apt install php7.2-cli php7.2 php7.2-pgsql php7.2-sqlite3 php7.2-gd php7.2-curl php-memcached php7.2-imap php7.2-mysql php7.2-mbstring php7.2-zip php7.2-bcmath php7.2-soap php7.2-intl php7.2-readline php7.2-xml -y`
+```sh
+sudo mv composer.phar /usr/local/bin/composer
+```
 
-`curl -sS https://getcomposer.org/installer | php`
+```sh
+sudo apt install postgresql -y
+```
 
-`sudo mv composer.phar /usr/local/bin/composer`
+```sh
+sudo apt install letsencrypt python-certbot-apache -y
+```
 
-`sudo apt install postgresql -y`
+```sh
+su postgres
+```
 
-`sudo apt install letsencrypt python-certbot-apache -y`
+```sh
+psql
+```
 
-`su postgres`
+```sh
+\password
+```
 
-`psql`
+```sh
+123 # <- 2x
+```
 
-`\password`
+```sh
+\q
+```
 
-`123` <- 2x
+```sh
+exit
+```
 
-`\q`
+```sh
+sudo a2enmod rewrite
+```
 
-`exit`
-
-`sudo a2enmod rewrite`
-
-`systemctl restart apache2`
-
+```sh
+systemctl restart apache2
+```
