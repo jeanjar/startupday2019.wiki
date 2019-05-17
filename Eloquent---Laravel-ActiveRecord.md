@@ -14,3 +14,12 @@ Foo::where([
 ])->get();
 ```
 
+***
+```php
+Foo::where('is_admin', true)
+    ->where(function(Builder $q){
+        $q->where('age', '>', 80);
+        $q->orWhere('age' '<' 17), 
+})->get();
+
+```
