@@ -1,3 +1,4 @@
+```conf
 <VirtualHost *:80>
         #ServerName www.example.com
 
@@ -7,3 +8,4 @@
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
+```
