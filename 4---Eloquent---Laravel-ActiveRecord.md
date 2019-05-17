@@ -17,9 +17,19 @@ Foo::where([
 ***
 ```php
 Foo::where('is_admin', true)
-    ->where(function(Builder $q){
+    ->where(function($q){
         $q->where('age', '>', 80);
-        $q->orWhere('age' '<' 17), 
-})->get();
+        $q->orWhere('age', '<', 17);
+    })->get();
+
+```
+
+***
+```php
+Foo::where('is_admin', true)
+    ->where(function($q){
+        $q->where('age', '>', 80);
+        $q->orWhere('age', '<', 17);
+    })->toSql();
 
 ```
