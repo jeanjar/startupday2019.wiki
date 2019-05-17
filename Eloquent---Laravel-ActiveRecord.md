@@ -9,8 +9,8 @@ Foo::where('active', true)
 
 ```php
 Foo::where([
-    [‘is_admin’ => true],
-    [‘active’ => false]
+    ['is_admin', '=', true],
+    ['active', '=', false]
 ])->get();
 ```
 
